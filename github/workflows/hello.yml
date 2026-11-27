@@ -4,7 +4,7 @@ name: hello
 
 #on tell when the workflow should run(thoong báo quy trình nào được chạy)
 on:
-  work_dispatch:
+  workflow_dispatch:
 
 #job tells what the workflow should do(quy trình các công việc)
 jobs:
