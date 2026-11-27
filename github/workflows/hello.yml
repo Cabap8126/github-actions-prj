@@ -9,7 +9,9 @@ on:
 #job tells what the workflow should do(quy trình các công việc)
 jobs:
     say-hello:
-      runs-on: ubuntu
+    # tạo mới một container emphermal chạy với ubuntu
+      runs-on: ubuntu-22.04
+    #các bước chạy container cần thực thi (đặt tên các bước) và lệnh run để thực thi 
       steps:
         - name: say hello
           run : echo "hello"
