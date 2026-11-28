@@ -1,0 +1,15 @@
+#mục tiêu quy trình làm việc
+#goal : mỗi khi ai đó thay đổi trong file python
+# công cụ kiểm tra cú pháp , định dạng và các error
+name : Auto Linter
+
+on:
+  push: 
+    paths: "*.py"
+jobs:
+  code :
+    runs-on: ubuntu-22.04
+    steps:
+      - name: checkout/clone code
+        uses: actions/checkout@v7
+        
