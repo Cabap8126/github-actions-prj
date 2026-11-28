@@ -12,4 +12,7 @@ jobs:
     steps:
       - name: checkout/clone code
         uses: actions/checkout@v7
+      #pip ruff : công cụ kiểm tra lỗi
+      - name: Install linter
+        run : pip install ruff
         
