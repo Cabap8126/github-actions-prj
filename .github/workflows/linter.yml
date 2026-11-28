@@ -7,7 +7,7 @@ on:
   push: 
     paths: "*.py"
 jobs:
-  code :
+  code-linting :
     runs-on: ubuntu-22.04
     steps:
       - name: checkout/clone code
@@ -15,4 +15,7 @@ jobs:
       #pip ruff : công cụ kiểm tra lỗi
       - name: Install linter
         run : pip install ruff
+        
+      - name : check the file for linting
+        run : ruff check.
         
