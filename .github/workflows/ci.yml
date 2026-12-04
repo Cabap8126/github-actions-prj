@@ -2,7 +2,7 @@ name : CI
 
 on:
   push :
-    branches: [master]
+    branches: [advanced]
 
 jobs:
   frontend:
@@ -23,7 +23,7 @@ jobs:
 
       - name: lint code
         run: npm run lint
-        
+
       - name: run tests
         run: npm test
       # push
