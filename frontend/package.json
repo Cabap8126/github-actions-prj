@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "lint": "eslint .",
+    "lint": "eslint . --ignore-pattern 'dist/**'",
     "test": "vitest run --reporter=verbose",
     "build": "vite build"
   },
@@ -14,7 +14,8 @@
   "description": "",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "eslint": "^10.16.0"
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0"
   },
   "dependencies": {
     "vitest": "^5.1.2"
