@@ -1,4 +1,3 @@
-
 # Stage 1: Build
 FROM node:22-alpine AS build
 
@@ -16,7 +15,8 @@ COPY . .
 # Build application
 RUN npm run build
 
-# Stage 2: Runtime
+
+# Stage 2: Production
 FROM nginx:alpine
 
 # Copy build result to Nginx
