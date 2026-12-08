@@ -4,7 +4,8 @@
   "main": "index.js",
   "scripts": {
     "lint": "eslint .",
-    "test": "vitest run --reporter=verbose"
+    "test": "vitest run --reporter=verbose",
+    "build": "vite build"
   },
   "type": "module",
   "keywords": [],
