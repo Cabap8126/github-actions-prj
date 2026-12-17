@@ -3,27 +3,28 @@
 name: CD
 
 on:
-  workflow_run :
-    workflow: ['CI']
+  workflow_run:
+    workflows: ['CI']
     types: [completed]
     branches: [main]
 jobs:
-   deloys:
-    runs-on: ubuntu-22.04
+  deploy:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: self-hosted
     steps:
-      - name: check code
+      - name: Check code
         uses: actions/checkout@v4
 
-      - name: cpy example env to main env
+      - name: Copy example env to main env
         run: cp .env.example .env
 
-      
-      - name: docker login
+      - name: Docker login
         uses: docker/login-action@v4
         with:
           username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
-      - name : deploy container with docker
-        uses: |
-          docker-compose-pull
-          docker-compose-up -d 
+
+      - name: Deploy container with Docker
+        run: |
+          docker compose pull
+          docker compose up -d
