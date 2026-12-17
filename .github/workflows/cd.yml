@@ -16,6 +16,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Copy example env to main env
+        working-directory: .
         run: cp .env.example .env
 
       - name: Docker login
