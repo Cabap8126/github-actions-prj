@@ -1,0 +1,15 @@
+
+services:
+  frontend:
+    image: cabap8126/frontend:latest
+    container_name: frontend
+    ports:
+      - "3000:80"
+    restart: always
+
+  backend:
+    image: cabap8126/backend:latest
+    container_name: backend
+    ports:
+      - "8080:8080"
+    restart: always
