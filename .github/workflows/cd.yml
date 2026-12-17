@@ -1,0 +1,29 @@
+
+# This workflow is triggered when the CI workflow completes successfully on the main branch.
+name: CD
+
+on:
+  workflow_run :
+    workflow: ['CI']
+    types: [completed]
+    branches: [main]
+jobs:
+   deloys:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: check code
+        uses: actions/checkout@v4
+
+      - name: cpy example env to main env
+        run: cp .env.example .env
+
+      
+      - name: docker login
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name : deploy container with docker
+        uses: |
+          docker-compose-pull
+          docker-compose-up -d 
