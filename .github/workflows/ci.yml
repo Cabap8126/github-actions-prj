@@ -5,7 +5,7 @@ on:
     branches: [main]
 
 jobs:
-  frontend:
+  lint-frontend:
     runs-on: ubuntu-22.04
     steps:
       - name: check code
@@ -29,22 +29,8 @@ jobs:
       - name: run tests
         working-directory: ./frontend
         run: npm test
-
-      - name : docker login
-        uses: docker/login-action@v4
-        with:
-          username: ${{ vars.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
-      
-      - name : docker build and push
-        uses: docker/build-push-action@v7
-        with:
-          context: ./frontend
-          file: ./frontend/Dockerfile
-          push: true
-          tags: ${{ vars.DOCKERHUB_USERNAME }}/frontend:latest
           
-  backend:
+  lint-backend:
 
     runs-on: ubuntu-22.04
     steps:
@@ -69,8 +55,18 @@ jobs:
       - name: run tests
         working-directory: ./backend
         run: go test ./...
+  build-and-push:
+    needs: [lint-frontend, lint-backend]
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        folder: [frontend, backend]
+    steps: 
+      - name: check code
+        uses: actions/checkout@v4
 
-      - name : docker login
+      - name: docker login
         uses: docker/login-action@v4
         with:
           username: ${{ vars.DOCKERHUB_USERNAME }}
@@ -79,11 +75,11 @@ jobs:
       - name : docker build and push
         uses: docker/build-push-action@v7
         with:
-          context: ./backend
-          file: ./backend/Dockerfile
+          context: ./${{ matrix.service }}
+          file: ./${{ matrix.service }}/Dockerfile
           push: true
-          tags: ${{ vars.DOCKERHUB_USERNAME }}/backend:latest
-  deloy:
-    needs: [frontend, backend]
+          tags: ${{ vars.DOCKERHUB_USERNAME }}/${{ matrix.service }}:latest
+  deploy:
+    needs: [lint-frontend, lint-backend, build-and-push]
     uses: ./.github/workflows/cd.yml
     secrets: inherit
