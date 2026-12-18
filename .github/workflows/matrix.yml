@@ -18,11 +18,13 @@ jobs:
           go-version: ${{ matrix.go-version }}
           go-version-file: backend/go.mod
           cache-dependency-path: backend/go.sum
+          
       - name: run go formatter
-        working-directory: ./backend
+        working-directory: backend
         run: go fmt ./...
+
       - name : run go vet
-        working-directory: ./backend
+        working-directory: backend
         run: go vet ./...
         
           
