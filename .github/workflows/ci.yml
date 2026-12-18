@@ -75,10 +75,10 @@ jobs:
       - name : docker build and push
         uses: docker/build-push-action@v7
         with:
-          context: ./${{ matrix.service }}
-          file: ./${{ matrix.service }}/Dockerfile
+          context: ./${{ matrix.folder }}
+          file: ./${{ matrix.folder }}/Dockerfile
           push: true
-          tags: ${{ vars.DOCKERHUB_USERNAME }}/${{ matrix.service }}:latest
+          tags: ${{ vars.DOCKERHUB_USERNAME }}/${{ matrix.folder }}:latest
   deploy:
     needs: [lint-frontend, lint-backend, build-and-push]
     uses: ./.github/workflows/cd.yml
